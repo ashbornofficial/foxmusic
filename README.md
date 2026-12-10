@@ -130,6 +130,20 @@ Every key can be changed in **Settings → Shortcuts** (desktop).
 👉 **Get them from the [Releases page](../../releases/latest).**
 👉 **Get them from the [WEBSITE](https://foxmusic.in/).**
 
+
+## 🛠️ Build from source
+
+```bash
+git clone https://github.com/ashbornofficial/foxmusic.git
+cd foxmusic
+npm install
+
+npm run dev            # desktop app in development
+npm run dist:win       # Windows installer + portable   -> release/
+npm run dist:mac       # macOS dmg + zip (run on a Mac)
+npm run android:apk    # Android debug APK (JDK 21 + Android SDK)
+```
+
 > [!NOTE]
 > The apps are not code-signed yet. Windows shows a SmartScreen notice once - click **More info → Run anyway**. On a Mac, right-click the app → **Open** (or run `xattr -cr "/Applications/Fox Music.app"`).
 
