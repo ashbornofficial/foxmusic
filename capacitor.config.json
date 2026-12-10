@@ -1,0 +1,23 @@
+{
+    "appId":  "com.starlightfm.app",
+    "appName":  "Fox Music",
+    "webDir":  "dist",
+    "backgroundColor":  "#121212",
+    "android":  {
+                    "backgroundColor":  "#121212",
+                    "allowMixedContent":  false,
+                    "webContentsDebuggingEnabled":  true
+                },
+    "plugins":  {
+                    "SplashScreen":  {
+                                         "launchShowDuration":  1200,
+                                         "backgroundColor":  "#121212",
+                                         "androidScaleType":  "CENTER_INSIDE",
+                                         "showSpinner":  false
+                                     },
+                    "SystemBars":  {
+                                       "insetsHandling":  "disable",
+                                       "style":  "DARK"
+                                   }
+                }
+}

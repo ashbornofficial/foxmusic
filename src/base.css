@@ -1,0 +1,85 @@
+/* Shared by the main window and the compact companion window.
+   Theme tokens: src/lib/theme.js sets data-theme / data-density / data-anim / data-focus / data-side and the --accent* variables. */
+:root {
+  /* accent (orange by default; the user picks one in Settings -> Themes) */
+  --accent: #ff8a2b; --accent-rgb: 255 138 43; --on-accent: #1a0d00;
+  --accent-ink: var(--accent);   /* the accent as TEXT / icon colour: theme.js lightens or darkens it until it is readable on the look's panels */
+  --accent2: color-mix(in srgb, var(--accent) 72%, #000);
+  --glow: rgb(var(--accent-rgb) / .5); --tint: rgb(var(--accent-rgb) / .16);
+  --grad: linear-gradient(135deg, var(--accent), var(--accent2));
+  --pink: #ff5c9d;
+
+  /* dark theme (Spotify-like): near-black sidebar, charcoal main area, soft grey text */
+  --bg: #121212; --bg2: #000000; --surface: #0b0b0b; --surface-2: #1b1b21;
+  --card: #1b1b21; --card2: #292930; --line: rgb(255 255 255 / .12); --line2: rgb(255 255 255 / .28);
+  --text: #ffffff; --text-2: #e0e0e6; --dim: #b4b4bf;
+  --ov: 255 255 255;            /* "overlay" colour for hover / pressed states */
+  --menu: #282828; --toast: #282828; --field: rgb(255 255 255 / .07);
+  --shadow: 0 8px 28px rgb(0 0 0 / .4);
+
+  /* shape & rhythm */
+  --r: 12px; --r-lg: calc(var(--r) + 4px); --r-sm: max(4px, calc(var(--r) - 4px)); --r-xl: calc(var(--r) * 2);
+  --d: 1;                       /* density multiplier */
+  --font: 'Segoe UI Variable', 'Segoe UI', system-ui, -apple-system, 'SF Pro Text', Roboto, sans-serif;
+
+  font-family: var(--font); color: var(--text);
+  color-scheme: dark;
+}
+:root[data-theme='light'] {
+  --bg: #f4f4f6; --bg2: #ffffff; --surface: #ffffff; --surface-2: #ffffff;
+  --card: #ffffff; --card2: #e9e9f0; --line: rgb(0 0 0 / .12); --line2: rgb(0 0 0 / .3);
+  --text: #121212; --text-2: #2c2c34; --dim: #50505c;
+  --ov: 0 0 0;
+  --menu: #ffffff; --toast: #ffffff; --field: rgb(0 0 0 / .05);
+  --shadow: 0 8px 24px rgb(20 20 40 / .14);
+  color-scheme: light;
+}
+:root[data-density='relaxed'] { --d: 1.12; }
+:root[data-density='tight'] { --d: .88; }
+
+* { box-sizing: border-box; }
+html, body, #root { margin: 0; height: 100%; }
+body { background: var(--bg); overflow: hidden; font-size: 14px; font-family: var(--font); }
+button, input, select { font: inherit; color: inherit; }
+.drag { -webkit-app-region: drag; }
+.grow { flex: 1; }
+.spin { animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgb(var(--ov) / .22); border-radius: 6px; border: 2px solid transparent; background-clip: padding-box; }
+::-webkit-scrollbar-thumb:hover { background: rgb(var(--ov) / .36); background-clip: padding-box; border: 2px solid transparent; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+:root[data-focus='bold'] :focus-visible { outline-width: 3px; outline-offset: 3px; box-shadow: 0 0 0 6px rgb(var(--accent-rgb) / .28); }
+
+/* "Smooth animations" off -> everything snaps */
+:root[data-anim='off'] *, :root[data-anim='off'] *::before, :root[data-anim='off'] *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+
+/* range sliders */
+input[type=range] { -webkit-appearance: none; appearance: none; width: 100%; height: 14px; background: none; cursor: pointer; margin: 0; --v: 0%; }
+input[type=range]::-webkit-slider-runnable-track { height: 4px; border-radius: 2px; background: linear-gradient(90deg, var(--accent) var(--v), rgb(var(--ov) / .2) var(--v)); }
+input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 12px; height: 12px; margin-top: -4px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 1px rgb(0 0 0 / .25), 0 0 8px var(--glow); transition: transform .15s; }
+input[type=range]:hover::-webkit-slider-thumb { transform: scale(1.25); }
+input[type=range]:hover::-webkit-slider-runnable-track { height: 6px; }
+input[type=range].vol { width: 90px; }
+
+.cover { flex: none; border-radius: var(--r-sm); background: #2a2a2a center/cover; display: inline-grid; place-items: center; color: rgb(255 255 255 / .85); }
+.cover.round { border-radius: 50%; }
+
+/* ---- ready-made looks (Settings -> Themes -> Looks) ---- */
+:root[data-palette='amoled'] { --bg: #000; --bg2: #000; --surface: #000; --surface-2: #0a0a0a; --card: #0e0e0e; --card2: #1a1a1a; --menu: #151515; --toast: #151515; }
+:root[data-palette='midnight'] { --bg: #0b1020; --bg2: #060a16; --surface: #080c18; --surface-2: #101831; --card: #121a30; --card2: #1b2542; --menu: #18223d; --toast: #18223d; --line: rgb(150 180 255 / .12); }
+:root[data-palette='ocean'] { --bg: #08171c; --bg2: #041014; --surface: #050f12; --surface-2: #0d242b; --card: #0e262d; --card2: #14323a; --menu: #123038; --toast: #123038; --line: rgb(120 230 220 / .12); }
+:root[data-palette='forest'] { --bg: #0d1511; --bg2: #070d0a; --surface: #09100c; --surface-2: #121d17; --card: #14201a; --card2: #1d2e25; --menu: #1a2a22; --toast: #1a2a22; --line: rgb(140 240 190 / .11); }
+:root[data-palette='rose'] { --bg: #190f15; --bg2: #100910; --surface: #12090f; --surface-2: #22141c; --card: #26151f; --card2: #33202b; --menu: #2e1b26; --toast: #2e1b26; --line: rgb(255 150 200 / .12); }
+:root[data-palette='sunset'] { --bg: #1a110e; --bg2: #110a08; --surface: #130c09; --surface-2: #231813; --card: #251815; --card2: #33211c; --menu: #2d1d18; --toast: #2d1d18; --line: rgb(255 170 120 / .12); }
+:root[data-palette='mocha'] { --bg: #1c1612; --bg2: #120e0b; --surface: #15100d; --surface-2: #261e18; --card: #2a2119; --card2: #35291f; --menu: #30261d; --toast: #30261d; --text-2: #e3d6c6; --dim: #b3a38f; --line: rgb(255 220 170 / .1); }
+:root[data-palette='nord'] { --bg: #2e3440; --bg2: #242933; --surface: #272c36; --surface-2: #343b49; --card: #3b4252; --card2: #434c5e; --menu: #3b4252; --toast: #3b4252; --text: #eceff4; --text-2: #e5e9f0; --dim: #bcc6d8; --line: rgb(216 222 233 / .12); }
+:root[data-palette='dracula'] { --bg: #282a36; --bg2: #1e1f29; --surface: #21222c; --surface-2: #2e303e; --card: #343746; --card2: #44475a; --menu: #343746; --toast: #343746; --text: #f8f8f2; --text-2: #e4e4de; --dim: #bcbfd8; --line: rgb(248 248 242 / .1); }
+:root[data-palette='neon'] { --bg: #0d0618; --bg2: #070310; --surface: #09040f; --surface-2: #170b2c; --card: #1a0c33; --card2: #241046; --menu: #200e3e; --toast: #200e3e; --line: rgb(190 140 255 / .16); }
+
+:root[data-palette='paper'] { --bg: #faf6ef; --bg2: #fffdf8; --surface: #fffdf8; --surface-2: #fffdf8; --card: #ffffff; --card2: #f1ebdf; --menu: #ffffff; --toast: #ffffff; --line: rgb(80 50 10 / .12); }
+:root[data-palette='cream'] { --bg: #fff8ee; --bg2: #fffbf4; --surface: #fffbf4; --surface-2: #fffbf4; --card: #ffffff; --card2: #f6e6cf; --menu: #ffffff; --toast: #ffffff; --line: rgb(120 70 10 / .13); }
+:root[data-palette='mintlight'] { --bg: #eef7f2; --bg2: #f6fcf9; --surface: #f6fcf9; --surface-2: #f6fcf9; --card: #ffffff; --card2: #d9ede2; --menu: #ffffff; --toast: #ffffff; --line: rgb(10 90 60 / .13); }
+:root[data-palette='skylight'] { --bg: #eef5fb; --bg2: #f7fbff; --surface: #f7fbff; --surface-2: #f7fbff; --card: #ffffff; --card2: #d8e7f5; --menu: #ffffff; --toast: #ffffff; --line: rgb(20 70 130 / .13); }
+:root[data-palette='lavender'] { --bg: #f5f1fb; --bg2: #fbf9ff; --surface: #fbf9ff; --surface-2: #fbf9ff; --card: #ffffff; --card2: #e4dbf3; --menu: #ffffff; --toast: #ffffff; --line: rgb(70 30 130 / .13); }
+:root[data-palette='peach'] { --bg: #fff3ec; --bg2: #fff9f5; --surface: #fff9f5; --surface-2: #fff9f5; --card: #ffffff; --card2: #fadfce; --menu: #ffffff; --toast: #ffffff; --line: rgb(140 60 20 / .13); }

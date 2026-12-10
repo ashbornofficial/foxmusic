@@ -1,0 +1,126 @@
+{
+    "name": "vanilla-music",
+    "productName": "Fox Music",
+    "version": "1.15.0",
+    "description": "Fox Music - music player for Windows, Mac and Android with full-screen lyrics and a mini player",
+    "author": "Fox Music",
+    "license": "UNLICENSED",
+    "main": "electron/main.js",
+    "scripts": {
+        "dev": "concurrently -k \"vite\" \"wait-on tcp:5173 && cross-env NODE_ENV=development electron .\"",
+        "build": "vite build",
+        "start": "vite build && electron .",
+        "make-icon": "node tools/make-icon.mjs",
+        "release:site": "node tools/make-version-json.mjs",
+        "dist": "vite build && electron-builder",
+        "dist:win": "vite build && electron-builder --win",
+        "dist:mac": "vite build && electron-builder --mac",
+        "android:web": "vite build && node tools/prepare-android.mjs",
+        "android:sync": "npm run android:web && cap sync android",
+        "android:open": "cap open android",
+        "android:apk": "npm run android:sync && cd android && gradlew.bat assembleRelease"
+    },
+    "build": {
+        "appId": "com.starlightfm.app",
+        "productName": "Fox Music",
+        "copyright": "Fox Music",
+        "directories": {
+            "output": "release",
+            "buildResources": "build"
+        },
+        "files": [
+            "dist/**/*",
+            "electron/**/*",
+            "package.json"
+        ],
+        "win": {
+            "target": [
+                {
+                    "target": "nsis",
+                    "arch": [
+                        "x64"
+                    ]
+                },
+                {
+                    "target": "portable",
+                    "arch": [
+                        "x64"
+                    ]
+                }
+            ],
+            "icon": "build/icon.png",
+            "extraResources": [
+                {
+                    "from": "vendor/ytdlp",
+                    "to": "ytdlp"
+                }
+            ],
+            "artifactName": "Fox-Music-${version}-Windows-${arch}.${ext}"
+        },
+        "nsis": {
+            "oneClick": false,
+            "perMachine": false,
+            "allowToChangeInstallationDirectory": true,
+            "createDesktopShortcut": true,
+            "createStartMenuShortcut": true,
+            "shortcutName": "Fox Music",
+            "installerSidebar": "build/installerSidebar.bmp",
+            "uninstallerSidebar": "build/installerSidebar.bmp",
+            "installerHeader": "build/installerHeader.bmp",
+            "include": "build/installer.nsh",
+            "license": "build/license.txt",
+            "runAfterFinish": true,
+            "deleteAppDataOnUninstall": false
+        },
+        "portable": {
+            "artifactName": "Fox-Music-${version}-Windows-Portable.${ext}"
+        },
+        "mac": {
+            "target": [
+                {
+                    "target": "dmg",
+                    "arch": [
+                        "x64",
+                        "arm64"
+                    ]
+                },
+                {
+                    "target": "zip",
+                    "arch": [
+                        "x64",
+                        "arm64"
+                    ]
+                }
+            ],
+            "icon": "build/icon-mac.png",
+            "category": "public.app-category.music",
+            "artifactName": "Fox-Music-${version}-macOS-${arch}.${ext}"
+        },
+        "dmg": {
+            "title": "Fox Music"
+        }
+    },
+    "dependencies": {
+        "music-metadata": "^12.3.2",
+        "qrcode-generator": "^2.0.4"
+    },
+    "devDependencies": {
+        "@capacitor/android": "^8.5.3",
+        "@capacitor/app": "^8.1.2",
+        "@capacitor/cli": "^8.5.3",
+        "@capacitor/core": "^8.5.3",
+        "@capacitor/splash-screen": "^8.0.2",
+        "@capacitor/status-bar": "^8.0.4",
+        "@vitejs/plugin-react": "^6.1.2",
+        "concurrently": "^10.0.6",
+        "cross-env": "^10.1.0",
+        "electron": "^45.0.0",
+        "electron-builder": "^26.18.0",
+        "lucide-react": "^1.61.0",
+        "pngjs": "^7.0.0",
+        "react": "^19.3.1",
+        "react-dom": "^19.3.1",
+        "vite": "^8.3.5",
+        "wait-on": "^9.5.1"
+    }
+}

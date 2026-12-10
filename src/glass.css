@@ -1,0 +1,135 @@
+/* ===== "Glass & glow" (Aurora violet) =====
+   Loaded after app.css. Everything frosted-glass is switched on by <html data-glass="on"> (theme.js: dark mode + the default
+   look). The other looks in Settings > Themes stay as they were. Phone: less blur, so older phones stay smooth. */
+
+:root[data-glass='on'] {
+  --bg: #0c0919; --bg2: #08060f; --surface: rgb(14 10 32 / .62); --surface-2: rgb(255 255 255 / .05);
+  --card: rgb(255 255 255 / .075); --card2: rgb(255 255 255 / .13);
+  --line: rgb(200 180 255 / .16); --line2: rgb(200 180 255 / .32);
+  --text-2: #e8e3fb; --dim: #bab4da;
+  --menu: #1a1534; --toast: #1a1534; --field: rgb(255 255 255 / .07);
+  --shadow: 0 12px 40px rgb(4 0 24 / .6);
+  --tint: rgb(var(--accent-rgb) / .2);
+  --glass-fill: linear-gradient(160deg, rgb(var(--accent-rgb) / .13), rgb(255 255 255 / .06) 52%, rgb(255 255 255 / .05));
+  --glass-edge: inset 0 1px 0 rgb(255 255 255 / .07);
+}
+
+/* the glow behind everything: the accent and its partner colour */
+:root[data-glass='on'] .shell {
+  background:
+    radial-gradient(900px 560px at 8% -6%, rgb(var(--accent-rgb) / .44), transparent 62%),
+    radial-gradient(760px 520px at 96% 4%, rgb(var(--accent2-rgb, var(--accent-rgb)) / .34), transparent 60%),
+    radial-gradient(820px 620px at 58% 114%, rgb(var(--accent-rgb) / .26), transparent 62%),
+    radial-gradient(520px 420px at 0% 70%, rgb(var(--accent2-rgb, var(--accent-rgb)) / .14), transparent 64%),
+    var(--bg);
+}
+
+/* ---- frosted panels ---- */
+:root[data-glass='on'] .side { background: rgb(12 9 28 / .55); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); }
+:root[data-glass='on'] .bar { background: rgb(14 10 32 / .68); backdrop-filter: blur(26px) saturate(1.6); -webkit-backdrop-filter: blur(26px) saturate(1.6); box-shadow: 0 -14px 40px rgb(4 0 24 / .45); }
+:root[data-glass='on'] .npc,
+:root[data-glass='on'] .queue,
+:root[data-glass='on'] .card,
+:root[data-glass='on'] .rcard,
+:root[data-glass='on'] .mood,
+:root[data-glass='on'] .sect-card {
+  background: var(--glass-fill); border: 1px solid var(--line);
+  backdrop-filter: blur(20px) saturate(1.4); -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  box-shadow: 0 10px 32px rgb(4 0 24 / .32), var(--glass-edge);
+}
+:root[data-glass='on'] .npc-art::after { background: linear-gradient(transparent, rgb(20 14 44 / .92)); }
+:root[data-glass='on'] .mood-art::after { background: linear-gradient(transparent, rgb(20 14 44 / .9)); }
+:root[data-glass='on'] .slp { background: rgb(24 18 52 / .88); backdrop-filter: blur(30px) saturate(1.5); -webkit-backdrop-filter: blur(30px) saturate(1.5); border: 1px solid var(--line2); box-shadow: 0 24px 70px rgb(4 0 24 / .65), var(--glass-edge); }
+:root[data-glass='on'] .search { background: rgb(255 255 255 / .06); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+:root[data-glass='on'] .round { background: rgb(255 255 255 / .07); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+
+/* ---- lift + glow on hover ---- */
+:root[data-glass='on'] .rcard:hover,
+:root[data-glass='on'] .mood:hover { background: linear-gradient(180deg, rgb(255 255 255 / .13), rgb(255 255 255 / .06)); border-color: rgb(var(--accent-rgb) / .5); box-shadow: 0 14px 38px rgb(4 0 24 / .45), 0 0 24px rgb(var(--accent-rgb) / .22), var(--glass-edge); }
+:root[data-glass='on'] .qcard:hover { box-shadow: 0 14px 34px rgb(4 0 24 / .5), 0 0 26px rgb(var(--accent-rgb) / .3); }
+
+/* ---- navigation, buttons ---- */
+:root[data-glass='on'] .nav { border-radius: 12px; }
+:root[data-glass='on'] .nav:hover { background: rgb(255 255 255 / .07); }
+:root[data-glass='on'] .nav.active { background: linear-gradient(90deg, rgb(var(--accent-rgb) / .32), rgb(var(--accent2-rgb, var(--accent-rgb)) / .12)); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .5), 0 0 24px rgb(var(--accent-rgb) / .22); }
+:root[data-glass='on'] .btn { background: rgb(255 255 255 / .07); border-color: var(--line2); }
+:root[data-glass='on'] .btn:hover:not(:disabled) { background: rgb(var(--accent-rgb) / .26); }
+:root[data-glass='on'] .btn.primary { background: var(--grad); box-shadow: 0 6px 22px rgb(var(--accent-rgb) / .4); }
+:root[data-glass='on'] .play-lg { box-shadow: 0 8px 28px rgb(var(--accent-rgb) / .55), inset 0 1px 0 rgb(255 255 255 / .3); }
+:root[data-glass='on'] .tog.on { background: var(--grad); }
+:root[data-glass='on'] input[type=range]::-webkit-slider-runnable-track { background: linear-gradient(90deg, var(--accent), var(--accent2) var(--v), rgb(255 255 255 / .16) var(--v)); }
+:root[data-glass='on'] ::-webkit-scrollbar-thumb { background: rgb(var(--accent-rgb) / .35); background-clip: padding-box; }
+
+/* ---- headings ---- */
+.block-head h2, .sect-head h2, .shelf-head h2 { letter-spacing: -.2px; }
+:root[data-glass='on'] .block-head h2, :root[data-glass='on'] .sect-head h2, :root[data-glass='on'] .shelf-head h2 { font-weight: 650; }
+
+/* ---- song lists ---- */
+.table .tr.th { position: sticky; top: 0; z-index: 3; }
+:root[data-glass='on'] .table .tr.th { background: rgb(14 10 32 / .6); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px); border-radius: 10px; }
+:root[data-glass='on'] .tbody .tr { border-radius: 10px; transition: background .15s; }
+:root[data-glass='on'] .tbody .tr:hover { background: rgb(255 255 255 / .07); }
+
+/* ---- loading placeholders (a soft shimmer) ---- */
+.skel { position: relative; overflow: hidden; border-radius: var(--r); background: rgb(var(--ov) / .07); }
+.skel::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(var(--ov) / .12), transparent); animation: skel 1.3s ease-in-out infinite; }
+@keyframes skel { to { transform: translateX(100%); } }
+
+/* ---- small things everywhere ---- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+
+/* ---- phone: keep the glow, drop the heavy blur on cards ---- */
+:root[data-platform='android'][data-glass='on'] .npc,
+:root[data-platform='android'][data-glass='on'] .queue,
+:root[data-platform='android'][data-glass='on'] .card,
+:root[data-platform='android'][data-glass='on'] .rcard,
+:root[data-platform='android'][data-glass='on'] .mood,
+:root[data-platform='android'][data-glass='on'] .search,
+:root[data-platform='android'][data-glass='on'] .round { backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* ---- player bar: fewer buttons, a "more tools" menu ---- */
+.bar { grid-template-columns: 340px minmax(0, 1fr) 420px; }
+.bar-ctl { gap: 8px; }
+.bar-ctl .play-lg { width: 52px; height: 52px; margin: 0 4px; }
+.bar-sep { width: 1px; height: 26px; margin: 0 6px; background: var(--line2); }
+.bar-tools { position: relative; display: inline-grid; }
+.bar-pop { position: absolute; right: -6px; bottom: calc(100% + 18px); z-index: 60; min-width: 268px; padding: 6px; border-radius: 16px; background: var(--menu); border: 1px solid var(--line2); box-shadow: 0 18px 50px rgb(4 0 24 / .6); animation: viewin .16s ease; }
+:root[data-glass='on'] .bar-pop { background: rgb(26 21 56 / .9); backdrop-filter: blur(26px) saturate(1.5); -webkit-backdrop-filter: blur(26px) saturate(1.5); }
+.bar-pop button { display: flex; align-items: center; gap: 14px; width: 100%; padding: 10px 12px; border: 0; border-radius: 11px; background: none; color: var(--text); cursor: pointer; text-align: left; transition: background .12s; }
+.bar-pop button:hover { background: rgb(var(--accent-rgb) / .2); }
+.bar-pop button > svg { color: var(--accent-ink); flex: none; }
+.bar-pop button span { flex: 1; display: flex; flex-direction: column; min-width: 0; }
+.bar-pop button b { font-size: 14px; font-weight: 600; }
+.bar-pop button small { color: var(--dim); font-size: 12px; }
+.bar-pop kbd { font-size: 11px; padding: 1px 7px; }
+
+/* ---- settings in tabs ---- */
+.set-tabs { display: flex; gap: 6px; padding: 5px; border-radius: 16px; background: var(--field); border: 1px solid var(--line); position: sticky; top: 0; z-index: 4; overflow-x: auto; scrollbar-width: none; }
+.set-tabs::-webkit-scrollbar { display: none; }
+:root[data-glass='on'] .set-tabs { backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px); background: rgb(14 10 32 / .6); }
+.set-tabs button { flex: 1 0 auto; display: inline-flex; align-items: center; justify-content: center; gap: 8px; height: 40px; padding: 0 16px; border: 0; border-radius: 12px; background: none; color: var(--text-2); font-size: 14px; font-weight: 500; cursor: pointer; white-space: nowrap; transition: background .18s, color .18s, box-shadow .18s; }
+.set-tabs button:hover { color: var(--text); background: rgb(var(--ov) / .06); }
+.set-tabs button.on { color: var(--text); font-weight: 650; background: linear-gradient(90deg, rgb(var(--accent-rgb) / .34), rgb(var(--accent2-rgb, var(--accent-rgb)) / .16)); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .55), 0 0 20px rgb(var(--accent-rgb) / .22); }
+.set-tabs button.on svg { color: var(--accent-ink); }
+.set-body { display: flex; flex-direction: column; gap: 14px; animation: viewin .22s ease; }
+
+/* ---- covers grid + list switch, shimmer for the Home rows ---- */
+.lay-seg { display: inline-flex; padding: 3px; border-radius: 999px; background: var(--field); border: 1px solid var(--line); }
+.lay-seg button { width: 32px; height: 26px; border: 0; border-radius: 999px; background: none; color: var(--dim); cursor: pointer; display: grid; place-items: center; transition: background .15s, color .15s; }
+.lay-seg button.on { background: rgb(var(--accent-rgb) / .3); color: var(--text); box-shadow: inset 0 0 0 1px rgb(var(--accent-rgb) / .5); }
+.tiles.lib-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; overflow: visible; flex-wrap: wrap; }
+.tiles.lib-grid .tile { width: auto; min-width: 0; }
+.lib-more { align-self: center; margin-top: 8px; }
+:root[data-glass='on'] .tiles .tile { background: var(--glass-fill); border: 1px solid var(--line); box-shadow: var(--glass-edge); }
+:root[data-glass='on'] .tiles .tile:hover { background: linear-gradient(180deg, rgb(255 255 255 / .13), rgb(255 255 255 / .06)); border-color: rgb(var(--accent-rgb) / .45); box-shadow: 0 14px 34px rgb(4 0 24 / .45), 0 0 22px rgb(var(--accent-rgb) / .2); }
+.tile.sk .tile-art, .tile.sk b, .tile.sk small { position: relative; overflow: hidden; background: rgb(var(--ov) / .08); border-radius: var(--r-sm); box-shadow: none; color: transparent; }
+.tile.sk b { height: 14px; width: 80%; } .tile.sk small { height: 11px; width: 50%; }
+.tile.sk .tile-art::after, .tile.sk b::after, .tile.sk small::after { content: ''; position: absolute; inset: 0; transform: translateX(-100%); background: linear-gradient(90deg, transparent, rgb(var(--ov) / .12), transparent); animation: skel 1.3s ease-in-out infinite; }
+
+/* ---- phone: the floating mini player and tab bar must not show the page through them ---- */
+:root[data-theme='dark'] .mini-player, :root[data-theme='dark'] .m-tabs { background: rgb(22 16 48 / .95); }
+
+/* ---- search filter chips: the sticky bar used the solid page colour, which showed as a black block on the glow background ---- */
+:root[data-glass='on'] .chips-bar { background: transparent; backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); -webkit-mask-image: linear-gradient(#000 72%, transparent); mask-image: linear-gradient(#000 72%, transparent); }
