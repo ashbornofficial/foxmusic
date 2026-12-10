@@ -1,0 +1,9 @@
+Fox Music - License
+
+Copyright (c) Ashborn.
+
+Fox Music is free to use for personal, non-commercial listening. It plays music you own and
+streams public YouTube content through your own connection; it does not host or distribute any music.
+You are responsible for following the terms of the services you use with it.
+
+The app is provided "as is", without warranty of any kind.
